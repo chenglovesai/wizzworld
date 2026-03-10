@@ -1,6 +1,7 @@
 'use client';
 
 import { useGameStore } from '@/store/gameStore';
+import { IconNewspaper, IconLightbulb } from './Icons';
 
 const catBadge: Record<string, { bg: string; text: string; border: string }> = {
   tech:       { bg: '#E8EAF6', text: '#4169E1', border: '#C5CAE9' },
@@ -18,7 +19,7 @@ export default function Newspaper() {
   if (!todayNews) {
     return (
       <div className="panel" style={{ padding: '32px', textAlign: 'center' }}>
-        <div style={{ fontSize: '48px', marginBottom: '12px' }}>📰</div>
+        <IconNewspaper size={48} style={{ color: '#9E9E9E', marginBottom: '12px' }} />
         <p style={{ color: '#9E9E9E' }}>No news available today.</p>
       </div>
     );
@@ -30,7 +31,10 @@ export default function Newspaper() {
     <div className="panel animate-slide-up" style={{ overflow: 'hidden' }}>
       {/* Masthead */}
       <div style={{ background: 'linear-gradient(135deg, #4169E1, #5C6BC0)', padding: '24px', textAlign: 'center' }}>
-        <h1 className="font-display" style={{ fontSize: '28px', fontWeight: 700, color: '#FFFFFF' }}>📰 Financial Times</h1>
+        <h1 className="font-display" style={{ fontSize: '28px', fontWeight: 700, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <IconNewspaper size={28} style={{ color: '#FFFFFF' }} />
+          Financial Times
+        </h1>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginTop: '8px', fontSize: '12px', color: 'rgba(255,255,255,0.8)' }}>
           <span>Day {currentDay}</span>
           <span>&middot;</span>
@@ -57,7 +61,7 @@ export default function Newspaper() {
 
         <div style={{ background: '#FFFDE7', border: '1px solid #FFF9C4', borderRadius: '14px', padding: '16px', marginBottom: '20px' }}>
           <p style={{ fontSize: '13px', color: '#F9A825' }}>
-            <strong>💡 Tip:</strong> Read carefully and think about how this might affect related industries. Stock prices will react tomorrow!
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconLightbulb size={14} style={{ color: '#F9A825' }} /> Tip:</strong> Read carefully and think about how this might affect related industries. Stock prices will react tomorrow!
           </p>
         </div>
 

@@ -4,14 +4,15 @@ import { useState } from 'react';
 import { useGameStore } from '@/store/gameStore';
 import { JOBS, FINANCIAL_GOALS, HOUSE_TYPES, RISK_TOLERANCES } from '@/lib/gameData';
 import type { PlayerProfile } from '@/types/game';
+import { IconBriefcase, IconChart, IconBuilding, IconLearn, IconShop, IconRocket, IconWealth, IconHouse, IconPalmTree, IconScale, IconTurtle, IconPerson, IconTarget, type IconProps } from './Icons';
 
-const JOB_ICONS: Record<string, string> = {
-  Tech: '💻', Finance: '📊', Healthcare: '🏥',
-  Education: '📖', Retail: '🛍️', Entrepreneurship: '🚀',
+const JOB_ICONS: Record<string, React.ComponentType<IconProps>> = {
+  Tech: IconBriefcase, Finance: IconChart, Healthcare: IconBuilding,
+  Education: IconLearn, Retail: IconShop, Entrepreneurship: IconRocket,
 };
-const GOAL_ICONS: Record<string, string> = {
-  'Save $100K': '💰', 'Buy a house': '🏠', 'Start a business': '🏢',
-  'Retire early': '🌴', 'Build wealth': '📈',
+const GOAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
+  'Save $100K': IconWealth, 'Buy a house': IconHouse, 'Start a business': IconBuilding,
+  'Retire early': IconPalmTree, 'Build wealth': IconChart,
 };
 
 export default function Onboarding() {
@@ -74,13 +75,14 @@ export default function Onboarding() {
         <div style={{ minHeight: '320px' }}>
           {step === 1 && (
             <div>
-              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>
-                🎯 Pick your career!
+              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <IconTarget size={20} style={{ color: '#4169E1' }} />
+                Pick your career!
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {JOBS.map((j) => (
                   <button key={j} type="button" onClick={() => setJob(j)} style={card(job === j)}>
-                    <span style={{ fontSize: '22px' }}>{JOB_ICONS[j] || '💼'}</span>
+                    {(() => { const IconComp = JOB_ICONS[j] || IconBriefcase; return <IconComp size={22} style={{ color: '#4169E1', flexShrink: 0 }} />; })()}
                     <span>{j}</span>
                     {job === j && <span style={{ marginLeft: 'auto', color: '#32CD32', fontSize: '18px' }}>✓</span>}
                   </button>
@@ -90,13 +92,14 @@ export default function Onboarding() {
           )}
           {step === 2 && (
             <div>
-              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>
-                💰 What&apos;s your money goal?
+              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <IconWealth size={20} style={{ color: '#32CD32' }} />
+                What&apos;s your money goal?
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {FINANCIAL_GOALS.map((g) => (
                   <button key={g} type="button" onClick={() => setFinancialGoal(g)} style={card(financialGoal === g)}>
-                    <span style={{ fontSize: '22px' }}>{GOAL_ICONS[g] || '🎯'}</span>
+                    {(() => { const IconComp = GOAL_ICONS[g] || IconTarget; return <IconComp size={22} style={{ color: '#4169E1', flexShrink: 0 }} />; })()}
                     <span>{g}</span>
                     {financialGoal === g && <span style={{ marginLeft: 'auto', color: '#32CD32', fontSize: '18px' }}>✓</span>}
                   </button>
@@ -106,13 +109,14 @@ export default function Onboarding() {
           )}
           {step === 3 && (
             <div>
-              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>
-                🏠 Where will you live?
+              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <IconHouse size={20} style={{ color: '#4169E1' }} />
+                Where will you live?
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {HOUSE_TYPES.map((h) => (
                   <button key={h} type="button" onClick={() => setHouseType(h)} style={card(houseType === h)}>
-                    <span style={{ fontSize: '22px' }}>🏡</span>
+                    <IconHouse size={22} style={{ color: '#4169E1', flexShrink: 0 }} />
                     <span>{h}</span>
                     {houseType === h && <span style={{ marginLeft: 'auto', color: '#32CD32', fontSize: '18px' }}>✓</span>}
                   </button>
@@ -122,13 +126,14 @@ export default function Onboarding() {
           )}
           {step === 4 && (
             <div>
-              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>
-                ⚖️ How risky are you?
+              <h2 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <IconScale size={20} style={{ color: '#4169E1' }} />
+                How risky are you?
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {RISK_TOLERANCES.map((r) => (
                   <button key={r} type="button" onClick={() => setRiskTolerance(r)} style={card(riskTolerance === r)}>
-                    <span style={{ fontSize: '22px' }}>{r === 'Conservative' ? '🐢' : r === 'Moderate' ? '🚶' : '🚀'}</span>
+                    {r === 'Conservative' ? <IconTurtle size={22} style={{ color: '#4169E1', flexShrink: 0 }} /> : r === 'Moderate' ? <IconPerson size={22} style={{ color: '#4169E1', flexShrink: 0 }} /> : <IconRocket size={22} style={{ color: '#4169E1', flexShrink: 0 }} />}
                     <div>
                       <div style={{ fontWeight: 700 }}>{r}</div>
                       <div style={{ fontSize: '12px', color: '#757575', fontWeight: 400 }}>
@@ -160,7 +165,12 @@ export default function Onboarding() {
             border: 'none', cursor: canGoNext() ? 'pointer' : 'not-allowed',
             boxShadow: canGoNext() ? '0 4px 14px rgba(65,105,225,0.35)' : 'none',
           }}>
-            {step === 4 ? '🚀 Start Game!' : 'Next →'}
+            {step === 4 ? (
+            <>
+              <IconRocket size={16} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
+              Start Game!
+            </>
+          ) : 'Next →'}
           </button>
         </div>
       </div>

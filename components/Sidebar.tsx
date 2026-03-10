@@ -1,5 +1,7 @@
 'use client';
 
+import { IconDashboard, IconNewspaper, IconStocks, IconLearn, IconBank, IconShop, IconTrophy } from './Icons';
+
 type View = 'dashboard' | 'stocks' | 'newspaper' | 'learning' | 'bank' | 'marketplace' | 'leaderboard';
 
 interface SidebarProps {
@@ -8,13 +10,13 @@ interface SidebarProps {
 }
 
 const MENU = [
-  { id: 'dashboard' as View,    label: 'Dashboard',   icon: '🏠' },
-  { id: 'newspaper' as View,    label: 'Newspaper',   icon: '📰' },
-  { id: 'stocks' as View,       label: 'Stocks',      icon: '📈' },
-  { id: 'learning' as View,     label: 'Learn',       icon: '🎓' },
-  { id: 'bank' as View,         label: 'Bank',        icon: '🏦' },
-  { id: 'marketplace' as View,  label: 'Shop',        icon: '🛒' },
-  { id: 'leaderboard' as View,  label: 'Leaderboard', icon: '🏆' },
+  { id: 'dashboard' as View,    label: 'Dashboard',   Icon: IconDashboard },
+  { id: 'newspaper' as View,    label: 'Newspaper',   Icon: IconNewspaper },
+  { id: 'stocks' as View,       label: 'Stocks',      Icon: IconStocks },
+  { id: 'learning' as View,     label: 'Learn',       Icon: IconLearn },
+  { id: 'bank' as View,         label: 'Bank',        Icon: IconBank },
+  { id: 'marketplace' as View,  label: 'Shop',        Icon: IconShop },
+  { id: 'leaderboard' as View,  label: 'Leaderboard', Icon: IconTrophy },
 ];
 
 export default function Sidebar({ currentView, setCurrentView }: SidebarProps) {
@@ -41,7 +43,7 @@ export default function Sidebar({ currentView, setCurrentView }: SidebarProps) {
               color: active ? '#4169E1' : '#616161',
               cursor: 'pointer', transition: 'all 0.15s ease', textAlign: 'left',
             }}>
-              <span style={{ fontSize: '18px' }}>{item.icon}</span>
+              <item.Icon size={18} style={{ color: 'inherit' }} />
               <span>{item.label}</span>
             </button>
           );

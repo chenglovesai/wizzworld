@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useGameStore } from '@/store/gameStore';
+import { IconSleep, IconCelebrate, IconWealth, IconHappiness, IconKnowledge } from './Icons';
 
 export default function DailyScenario() {
   const { todayScenario, completeScenario, currentDay, nextDay } = useGameStore();
@@ -10,7 +11,9 @@ export default function DailyScenario() {
   if (!todayScenario) {
     return (
       <div className="panel" style={{ padding: '32px', textAlign: 'center' }}>
-        <div style={{ fontSize: '48px', marginBottom: '12px' }} className="animate-float">😴</div>
+        <div className="animate-float" style={{ display: 'inline-block' }}>
+          <IconSleep size={48} style={{ color: '#9E9E9E', marginBottom: '12px' }} />
+        </div>
         <p style={{ color: '#757575' }}>No scenario today. Rest up for tomorrow!</p>
       </div>
     );
@@ -25,7 +28,7 @@ export default function DailyScenario() {
     return (
       <div className="panel animate-slide-up" style={{ padding: '32px' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ fontSize: '48px', marginBottom: '8px' }}>🎉</div>
+          <IconCelebrate size={48} style={{ color: '#F9A825', marginBottom: '8px' }} />
           <h2 className="font-display" style={{ fontSize: '24px', fontWeight: 700, color: '#2D2D2D' }}>Decision Made!</h2>
         </div>
 
@@ -41,7 +44,7 @@ export default function DailyScenario() {
                   background: todayScenario.resultWealthChange > 0 ? '#E8F5E9' : '#FFEBEE',
                   border: `1px solid ${todayScenario.resultWealthChange > 0 ? '#C8E6C9' : '#FFCDD2'}`,
                 }}>
-                  <div style={{ fontSize: '11px', color: '#757575', marginBottom: '4px' }}>💰 Wealth</div>
+                  <div style={{ fontSize: '11px', color: '#757575', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}><IconWealth size={12} /> Wealth</div>
                   <div style={{ fontSize: '18px', fontWeight: 800, color: todayScenario.resultWealthChange > 0 ? '#2E7D32' : '#C62828' }}>
                     {todayScenario.resultWealthChange > 0 ? '+' : ''}${todayScenario.resultWealthChange.toFixed(2)}
                   </div>
@@ -53,7 +56,7 @@ export default function DailyScenario() {
                   background: todayScenario.resultHappinessChange > 0 ? '#FFFDE7' : '#FFEBEE',
                   border: `1px solid ${todayScenario.resultHappinessChange > 0 ? '#FFF9C4' : '#FFCDD2'}`,
                 }}>
-                  <div style={{ fontSize: '11px', color: '#757575', marginBottom: '4px' }}>😊 Happiness</div>
+                  <div style={{ fontSize: '11px', color: '#757575', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}><IconHappiness size={12} /> Happiness</div>
                   <div style={{ fontSize: '18px', fontWeight: 800, color: todayScenario.resultHappinessChange > 0 ? '#F9A825' : '#C62828' }}>
                     {todayScenario.resultHappinessChange > 0 ? '+' : ''}{todayScenario.resultHappinessChange.toFixed(1)}%
                   </div>
@@ -65,7 +68,7 @@ export default function DailyScenario() {
                   background: todayScenario.resultKnowledgeChange > 0 ? '#F3E5F5' : '#FFEBEE',
                   border: `1px solid ${todayScenario.resultKnowledgeChange > 0 ? '#E1BEE7' : '#FFCDD2'}`,
                 }}>
-                  <div style={{ fontSize: '11px', color: '#757575', marginBottom: '4px' }}>🧠 Knowledge</div>
+                  <div style={{ fontSize: '11px', color: '#757575', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}><IconKnowledge size={12} /> Knowledge</div>
                   <div style={{ fontSize: '18px', fontWeight: 800, color: todayScenario.resultKnowledgeChange > 0 ? '#7B1FA2' : '#C62828' }}>
                     {todayScenario.resultKnowledgeChange > 0 ? '+' : ''}{todayScenario.resultKnowledgeChange.toFixed(1)}%
                   </div>

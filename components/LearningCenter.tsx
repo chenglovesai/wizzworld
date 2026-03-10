@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useGameStore } from '@/store/gameStore';
 import type { Lesson, LessonQuestion } from '@/types/game';
+import { IconLearn, IconTrophy, IconStar, IconLock, IconWealth, IconHappiness, IconKnowledge, IconThumbsUp, IconSad, LESSON_ICONS } from './Icons';
 
 const CAT_COLORS: Record<string, { bg: string; border: string; text: string; light: string }> = {
   basics:    { bg: '#E8F5E9', border: '#66BB6A', text: '#2E7D32', light: '#C8E6C9' },
@@ -59,23 +60,23 @@ export default function LearningCenter() {
     return (
       <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(6px)' }}>
         <div className="panel animate-bounce-in" style={{ padding: '40px', maxWidth: '460px', width: '100%', margin: '16px', textAlign: 'center' }}>
-          <div style={{ fontSize: '56px', marginBottom: '12px' }}>
-            {stars === 3 ? '🏆' : stars === 2 ? '🌟' : stars === 1 ? '👍' : '😢'}
+          <div style={{ fontSize: '56px', marginBottom: '12px', display: 'flex', justifyContent: 'center' }}>
+            {stars === 3 ? <IconTrophy size={56} style={{ color: '#F9A825' }} /> : stars === 2 ? <IconStar size={56} style={{ color: '#FFD700' }} /> : stars === 1 ? <IconThumbsUp size={56} style={{ color: '#4169E1' }} /> : <IconSad size={56} style={{ color: '#9E9E9E' }} />}
           </div>
           <h2 className="font-display" style={{ fontSize: '24px', fontWeight: 700, color: '#2D2D2D', marginBottom: '8px' }}>
             {stars === 3 ? 'Perfect Score!' : stars === 2 ? 'Great Job!' : stars === 1 ? 'Nice Try!' : 'Keep Practicing!'}
           </h2>
           <p style={{ color: '#757575', marginBottom: '16px', fontSize: '15px' }}>{quizState.correct} / {quizState.total} correct</p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '24px' }}>
-            {[1, 2, 3].map(s => <span key={s} style={{ fontSize: '36px', filter: s <= stars ? 'none' : 'grayscale(1) opacity(0.3)' }}>⭐</span>)}
+            {[1, 2, 3].map(s => <IconStar key={s} size={36} style={{ color: s <= stars ? '#FFD700' : '#E0E0E0', opacity: s <= stars ? 1 : 0.3 }} />)}
           </div>
           {stars > 0 && !activeLesson.completed && (
             <div style={{ background: '#E8F5E9', border: '1px solid #C8E6C9', borderRadius: '14px', padding: '12px', marginBottom: '20px' }}>
               <div style={{ fontSize: '12px', color: '#2E7D32', fontWeight: 700 }}>Rewards Earned!</div>
               <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginTop: '6px', fontSize: '13px' }}>
-                {activeLesson.knowledgeReward > 0 && <span style={{ color: '#7B1FA2' }}>+{Math.round(activeLesson.knowledgeReward * stars / 3)}% 🧠</span>}
-                {activeLesson.wealthReward > 0 && <span style={{ color: '#2E7D32' }}>+${Math.round(activeLesson.wealthReward * stars / 3)} 💰</span>}
-                {activeLesson.happinessReward > 0 && <span style={{ color: '#F9A825' }}>+{activeLesson.happinessReward}% 😊</span>}
+                {activeLesson.knowledgeReward > 0 && <span style={{ color: '#7B1FA2', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconKnowledge size={14} />+{Math.round(activeLesson.knowledgeReward * stars / 3)}%</span>}
+                {activeLesson.wealthReward > 0 && <span style={{ color: '#2E7D32', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconWealth size={14} />+${Math.round(activeLesson.wealthReward * stars / 3)}</span>}
+                {activeLesson.happinessReward > 0 && <span style={{ color: '#F9A825', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconHappiness size={14} />+{activeLesson.happinessReward}%</span>}
               </div>
             </div>
           )}
@@ -162,12 +163,18 @@ export default function LearningCenter() {
       <div className="panel" style={{ padding: '24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px' }}>🎓 Learning Path</h2>
+            <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <IconLearn size={22} style={{ color: '#4169E1' }} />
+            Learning Path
+          </h2>
             <p style={{ fontSize: '13px', color: '#757575' }}>Master financial literacy one lesson at a time!</p>
           </div>
           <div style={{ display: 'flex', gap: '24px', textAlign: 'center' }}>
             <div>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#FFD700' }}>⭐ {totalStars}</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#FFD700', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <IconStar size={20} style={{ color: '#FFD700' }} />
+              {totalStars}
+            </div>
               <div style={{ fontSize: '10px', color: '#9E9E9E', fontWeight: 600 }}>/ {maxStars} stars</div>
             </div>
             <div>
@@ -212,7 +219,10 @@ export default function LearningCenter() {
                         boxShadow: isDone ? `0 0 12px ${colors.light}` : 'none',
                         opacity: isLocked ? 0.4 : 1,
                       }}>
-                        {isDone ? '✓' : isLocked ? '🔒' : lesson.icon}
+                        {isDone ? '✓' : isLocked ? <IconLock size={18} style={{ color: '#9E9E9E' }} /> : (() => {
+                        const IconComp = LESSON_ICONS[lesson.icon] || IconLearn;
+                        return <IconComp size={18} style={{ color: colors.text }} />;
+                      })()}
                       </div>
                       {i < catLessons.length - 1 && (
                         <div style={{ width: '3px', flex: 1, minHeight: '16px', background: isDone ? colors.border : '#E0E0E0' }} />
@@ -238,7 +248,7 @@ export default function LearningCenter() {
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                           {isDone ? (
-                            [1, 2, 3].map(s => <span key={s} style={{ fontSize: '14px', filter: s <= lesson.stars ? 'none' : 'grayscale(1) opacity(0.3)' }}>⭐</span>)
+                            [1, 2, 3].map(s => <IconStar key={s} size={14} style={{ color: s <= lesson.stars ? '#FFD700' : '#E0E0E0', opacity: s <= lesson.stars ? 1 : 0.3 }} />)
                           ) : !isLocked ? (
                             <span style={{ fontSize: '12px', color: colors.text, fontWeight: 700 }}>Start →</span>
                           ) : null}
@@ -246,9 +256,9 @@ export default function LearningCenter() {
                       </div>
                       {!isLocked && !isDone && (
                         <div style={{ display: 'flex', gap: '12px', marginTop: '6px', fontSize: '10px', fontWeight: 600 }}>
-                          {lesson.knowledgeReward > 0 && <span style={{ color: '#9370DB' }}>+{lesson.knowledgeReward}% 🧠</span>}
-                          {lesson.wealthReward > 0 && <span style={{ color: '#32CD32' }}>+${lesson.wealthReward} 💰</span>}
-                          {lesson.happinessReward > 0 && <span style={{ color: '#FFD700' }}>+{lesson.happinessReward}% 😊</span>}
+                          {lesson.knowledgeReward > 0 && <span style={{ color: '#9370DB', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconKnowledge size={10} />+{lesson.knowledgeReward}%</span>}
+                          {lesson.wealthReward > 0 && <span style={{ color: '#32CD32', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconWealth size={10} />+${lesson.wealthReward}</span>}
+                          {lesson.happinessReward > 0 && <span style={{ color: '#FFD700', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><IconHappiness size={10} />+{lesson.happinessReward}%</span>}
                         </div>
                       )}
                     </button>

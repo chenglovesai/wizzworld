@@ -1,6 +1,7 @@
 'use client';
 
 import { useGameStore } from '@/store/gameStore';
+import { IconWealth, IconHappiness, IconKnowledge, IconWarning } from './Icons';
 
 export default function StatBars() {
   const { stats, lowHappinessDays } = useGameStore();
@@ -12,9 +13,9 @@ export default function StatBars() {
   };
 
   const bars = [
-    { label: 'Wealth',    icon: '💰', value: Math.min(100, (stats.wealth / 100_000) * 100), display: formatWealth(stats.wealth), cls: 'bar-wealth',    color: '#32CD32' },
-    { label: 'Happiness', icon: '😊', value: stats.happiness, display: `${stats.happiness.toFixed(0)}%`, cls: 'bar-happiness', color: '#FFD700' },
-    { label: 'Knowledge', icon: '🧠', value: stats.knowledge, display: `${stats.knowledge.toFixed(0)}%`, cls: 'bar-knowledge', color: '#9370DB' },
+    { label: 'Wealth',    Icon: IconWealth,    value: Math.min(100, (stats.wealth / 100_000) * 100), display: formatWealth(stats.wealth), cls: 'bar-wealth',    color: '#32CD32' },
+    { label: 'Happiness', Icon: IconHappiness, value: stats.happiness, display: `${stats.happiness.toFixed(0)}%`, cls: 'bar-happiness', color: '#FFD700' },
+    { label: 'Knowledge', Icon: IconKnowledge, value: stats.knowledge, display: `${stats.knowledge.toFixed(0)}%`, cls: 'bar-knowledge', color: '#9370DB' },
   ];
 
   return (
@@ -24,7 +25,7 @@ export default function StatBars() {
           <div key={bar.label}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{ fontSize: '13px', fontWeight: 600, color: '#616161', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>{bar.icon}</span>{bar.label}
+                <bar.Icon size={16} style={{ color: bar.color }} />{bar.label}
               </span>
               <span style={{ fontSize: '14px', fontWeight: 800, color: bar.color }}>{bar.display}</span>
             </div>
@@ -36,7 +37,8 @@ export default function StatBars() {
       </div>
       {stats.happiness < 30 && (
         <div style={{ marginTop: '12px', fontSize: '12px', color: '#E53935', background: '#FFEBEE', border: '1px solid #FFCDD2', borderRadius: '10px', padding: '8px 12px' }}>
-          ⚠️ Low happiness! {lowHappinessDays >= 3 && 'Penalty: -$10/day'}
+          <IconWarning size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }} />
+          Low happiness! {lowHappinessDays >= 3 && 'Penalty: -$10/day'}
         </div>
       )}
     </div>

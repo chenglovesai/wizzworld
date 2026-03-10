@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useGameStore } from '@/store/gameStore';
+import { IconBank, IconWealth, IconClipboard } from './Icons';
 
 export default function Bank() {
   const { stats, bankAccount, depositSavings, withdrawSavings, takeLoan } = useGameStore();
@@ -29,7 +30,10 @@ export default function Bank() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Summary */}
       <div className="panel" style={{ padding: '24px' }}>
-        <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>🏦 Bank Account</h2>
+        <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconBank size={22} style={{ color: '#4169E1' }} />
+          Bank Account
+        </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
           {[
             { label: 'Savings', val: `$${bankAccount.savings.toFixed(2)}`, color: '#32CD32' },
@@ -50,7 +54,10 @@ export default function Bank() {
 
       {/* Savings */}
       <div className="panel" style={{ padding: '24px' }}>
-        <h3 className="font-display" style={{ fontSize: '16px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px' }}>💰 Savings Account</h3>
+        <h3 className="font-display" style={{ fontSize: '16px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconWealth size={16} style={{ color: '#32CD32' }} />
+          Savings Account
+        </h3>
         <p style={{ fontSize: '12px', color: '#757575', marginBottom: '16px' }}>Earn 0.1% daily interest (3% monthly).</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
           <div>
@@ -72,7 +79,10 @@ export default function Bank() {
 
       {/* Loans */}
       <div className="panel" style={{ padding: '24px' }}>
-        <h3 className="font-display" style={{ fontSize: '16px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px' }}>📋 Loans</h3>
+        <h3 className="font-display" style={{ fontSize: '16px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconClipboard size={16} style={{ color: '#4169E1' }} />
+          Loans
+        </h3>
         <p style={{ fontSize: '12px', color: '#757575', marginBottom: '16px' }}>Borrow up to $10,000 at 5% monthly interest. Repay in 30 days.</p>
         <div style={{ marginBottom: '16px' }}>
           <label style={{ display: 'block', fontSize: '12px', color: '#757575', marginBottom: '6px', fontWeight: 600 }}>Loan Amount (max $10,000)</label>

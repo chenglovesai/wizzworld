@@ -1,6 +1,7 @@
 'use client';
 
 import { useGameStore } from '@/store/gameStore';
+import { IconTrophy, IconStar, IconChart, IconMedal } from './Icons';
 
 const MOCK_LEADERBOARD = [
   { rank: 1, name: 'FinanceMaster', wealth: 1250000, day: 100, job: 'Finance' },
@@ -10,10 +11,10 @@ const MOCK_LEADERBOARD = [
   { rank: 5, name: 'MoneyMaker',    wealth: 650000,  day: 100, job: 'Tech' },
 ];
 
-const RANK_STYLES: Record<number, { bg: string; text: string; emoji: string }> = {
-  1: { bg: '#FFFDE7', text: '#F9A825', emoji: '🥇' },
-  2: { bg: '#F0F0F0', text: '#757575', emoji: '🥈' },
-  3: { bg: '#FFF3E0', text: '#E64A19', emoji: '🥉' },
+const RANK_STYLES: Record<number, { bg: string; text: string; rank: 1 | 2 | 3 }> = {
+  1: { bg: '#FFFDE7', text: '#F9A825', rank: 1 },
+  2: { bg: '#F0F0F0', text: '#757575', rank: 2 },
+  3: { bg: '#FFF3E0', text: '#E64A19', rank: 3 },
 };
 
 export default function Leaderboard() {
@@ -25,7 +26,10 @@ export default function Leaderboard() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Player Rank */}
       <div className="panel" style={{ padding: '24px' }}>
-        <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>🏆 Your Ranking</h2>
+        <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconTrophy size={22} style={{ color: '#F9A825' }} />
+          Your Ranking
+        </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
           {[
             { label: 'Global Rank', val: `#${playerRank}`, color: '#FF8C69' },
@@ -42,7 +46,10 @@ export default function Leaderboard() {
 
       {/* Achievements */}
       <div className="panel" style={{ padding: '24px' }}>
-        <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>🌟 Achievements</h2>
+        <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconStar size={18} style={{ color: '#FFD700' }} />
+          Achievements
+        </h2>
         {unlockedAchievements.length > 0 ? (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {unlockedAchievements.map(ach => (
@@ -50,7 +57,7 @@ export default function Leaderboard() {
                 background: '#FFFDE7', border: '1px solid #FFF9C4', borderRadius: '12px',
                 padding: '12px', display: 'flex', alignItems: 'center', gap: '12px',
               }}>
-                <span style={{ fontSize: '24px' }}>🏆</span>
+                <IconTrophy size={24} style={{ color: '#F9A825' }} />
                 <div>
                   <div style={{ fontWeight: 700, fontSize: '13px', color: '#F9A825' }}>{ach.name}</div>
                   <div style={{ fontSize: '10px', color: '#9E9E9E' }}>{ach.description}</div>
@@ -65,7 +72,10 @@ export default function Leaderboard() {
 
       {/* Leaderboard */}
       <div className="panel" style={{ padding: '24px' }}>
-        <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px' }}>📊 Global Leaderboard</h2>
+        <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: '#2D2D2D', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconChart size={18} style={{ color: '#4169E1' }} />
+          Global Leaderboard
+        </h2>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', fontSize: '13px', borderCollapse: 'collapse' }}>
             <thead>
@@ -80,7 +90,10 @@ export default function Leaderboard() {
                 const style = RANK_STYLES[player.rank];
                 return (
                   <tr key={player.rank} style={{ borderBottom: '1px solid #F0F0F0', background: style?.bg || 'transparent' }}>
-                    <td style={{ padding: '10px 16px', fontWeight: 800, color: style?.text || '#757575' }}>{style?.emoji || ''} #{player.rank}</td>
+                    <td style={{ padding: '10px 16px', fontWeight: 800, color: style?.text || '#757575', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    {style?.rank && <IconMedal rank={style.rank} size={18} />}
+                    #{player.rank}
+                  </td>
                     <td style={{ padding: '10px 16px', fontWeight: 700, color: '#2D2D2D' }}>{player.name}</td>
                     <td style={{ padding: '10px 16px', color: '#757575' }}>{player.job}</td>
                     <td style={{ padding: '10px 16px', textAlign: 'right', fontWeight: 700, color: '#32CD32' }}>${player.wealth.toLocaleString()}</td>

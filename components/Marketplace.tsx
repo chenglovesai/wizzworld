@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { useGameStore } from '@/store/gameStore';
+import { IconShop, IconWealth, IconHouse, IconCar, IconShirt, IconPlane, IconGift, IconHappiness, type IconProps } from './Icons';
 
-const CATEGORY_ICONS: Record<string, string> = {
-  housing: '🏠', car: '🚗', fashion: '👔', experience: '✈️', collectible: '🎁',
+const CATEGORY_ICONS: Record<string, React.ComponentType<IconProps>> = {
+  housing: IconHouse, car: IconCar, fashion: IconShirt, experience: IconPlane, collectible: IconGift,
 };
 
 export default function Marketplace() {
@@ -23,9 +24,15 @@ export default function Marketplace() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div className="panel" style={{ padding: '24px' }}>
-        <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px' }}>🛒 Marketplace</h2>
+        <h2 className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: '#2D2D2D', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <IconShop size={22} style={{ color: '#4169E1' }} />
+          Marketplace
+        </h2>
         <p style={{ fontSize: '13px', color: '#757575', marginBottom: '8px' }}>Buy items to boost happiness and customize your journey!</p>
-        <div style={{ fontSize: '15px', fontWeight: 800, color: '#32CD32' }}>💰 Cash: ${stats.wealth.toFixed(2)}</div>
+        <div style={{ fontSize: '15px', fontWeight: 800, color: '#32CD32', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <IconWealth size={16} style={{ color: '#32CD32' }} />
+          Cash: ${stats.wealth.toFixed(2)}
+        </div>
       </div>
 
       {/* Filters */}
@@ -40,7 +47,7 @@ export default function Marketplace() {
               padding: '6px 14px', borderRadius: '999px', fontSize: '12px', fontWeight: 700, border: 'none', cursor: 'pointer',
               background: selectedCategory === cat ? '#4169E1' : '#F0F0F0', color: selectedCategory === cat ? '#FFFFFF' : '#757575',
             }}>
-              {CATEGORY_ICONS[cat]} {cat.charAt(0).toUpperCase() + cat.slice(1)}
+              {(() => { const IconComp = CATEGORY_ICONS[cat]; return IconComp ? <><IconComp size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }} />{cat.charAt(0).toUpperCase() + cat.slice(1)}</> : cat.charAt(0).toUpperCase() + cat.slice(1); })()}
             </button>
           ))}
         </div>
@@ -55,7 +62,7 @@ export default function Marketplace() {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
               <div>
-                <span style={{ fontSize: '32px', display: 'block', marginBottom: '8px' }}>{CATEGORY_ICONS[item.category]}</span>
+                <span style={{ display: 'block', marginBottom: '8px' }}>{(() => { const IconComp = CATEGORY_ICONS[item.category]; return IconComp ? <IconComp size={32} style={{ color: '#4169E1' }} /> : null; })()}</span>
                 <h3 style={{ fontWeight: 700, fontSize: '14px', color: '#2D2D2D' }}>{item.name}</h3>
               </div>
               {item.owned && (
@@ -65,7 +72,10 @@ export default function Marketplace() {
             <p style={{ fontSize: '12px', color: '#757575', marginBottom: '12px' }}>{item.description}</p>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
               <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFD700' }}>${item.price.toFixed(2)}</div>
-              <div style={{ fontSize: '12px', fontWeight: 600, color: '#32CD32' }}>+{item.happinessBoost}% 😊</div>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#32CD32', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <IconHappiness size={12} style={{ color: '#32CD32' }} />
+              +{item.happinessBoost}%
+            </div>
             </div>
             {!item.owned ? (
               <button onClick={() => handlePurchase(item.id)} disabled={item.price > stats.wealth} style={{

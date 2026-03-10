@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useGameStore } from '@/store/gameStore';
+import { IconDashboard } from './Icons';
 import Sidebar from './Sidebar';
 import StatBars from './StatBars';
 import DailyScenario from './DailyScenario';
@@ -27,7 +28,12 @@ export default function Dashboard() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <div>
               <h1 className="font-display" style={{ fontSize: '24px', fontWeight: 700, color: '#2D2D2D' }}>
-                {currentView === 'dashboard' ? '🏠 Dashboard' : currentView.charAt(0).toUpperCase() + currentView.slice(1)}
+                {currentView === 'dashboard' ? (
+                <>
+                  <IconDashboard size={24} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '8px' }} />
+                  Dashboard
+                </>
+              ) : currentView.charAt(0).toUpperCase() + currentView.slice(1)}
               </h1>
               {profile && <p style={{ fontSize: '12px', color: '#9E9E9E', marginTop: '2px' }}>{profile.job} &middot; {profile.financialGoal}</p>}
             </div>
